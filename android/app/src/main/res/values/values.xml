@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="default_web_client_id">422395982824-emosti30skgfq634ag6e536f4nk73fvq.apps.googleusercontent.com</string>
+    <string name="firebase_database_url">https://flutter-app-mobile-bfa7c.firebaseio.com</string>
+    <string name="google_api_key">AIzaSyDeavMTZPz253u7iUN50oqXZDLmbGPK5TY</string>
+    <string name="google_app_id">1:422395982824:android:e54e05f9101e83b4f62a5d</string>
+</resources> 

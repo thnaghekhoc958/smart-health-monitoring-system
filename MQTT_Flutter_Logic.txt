@@ -1,0 +1,130 @@
+# LUỒNG HOẠT ĐỘNG FLUTTER APP - MQTT - ESP32
+
+## 1. Đăng nhập và kết nối MQTT
+- Khi người dùng đăng nhập thành công (qua Google/Firebase), app lấy userId.
+- App gọi HealthProvider.connectMQTT(userId):
+  - Kết nối tới broker MQTT (HiveMQ Cloud).
+  - Khi kết nối thành công hoặc reconnect, app gửi lệnh: `USER:<userId>` lên topic: `esp32/user/control`.
+  - App subscribe vào topic: `sensor/<userId>` để nhận dữ liệu cảm biến từ ESP32.
+
+## 2. Nhận dữ liệu cảm biến
+- Khi ESP32 gửi dữ liệu JSON lên topic `sensor/<userId>`, app nhận được và:
+  - Parse thành HealthData.
+  - Lưu vào SQLite (local DB).
+  - Cập nhật latestData và dataList trong Provider.
+  - Reset timer timeout dữ liệu (15 giây).
+  - Giao diện dashboard tự động hiển thị dữ liệu mới nhất.
+
+## 3. Hiển thị UI
+- Nếu latestData == null (chưa nhận được dữ liệu hoặc đã timeout):
+  - Dashboard hiển thị "Chưa có dữ liệu".
+- Nếu latestData có dữ liệu:
+  - Hiển thị các chỉ số: Nhịp tim, SpO2, Nhiệt độ, v.v.
+  - Vẽ biểu đồ lịch sử nhịp tim.
+
+## 4. Gửi lệnh điều khiển
+- Khi người dùng nhấn các nút trên dashboard:
+  - "REQUEST_DATA": gửi lệnh "REQUEST_DATA" lên topic `esp32/user/control`.
+  - "STOP": gửi lệnh "STOP" lên topic `esp32/user/control`.
+    - Sau khi gửi STOP, app xoá latestData (ẩn dashboard).
+  - "USER:<userId>": gửi lại lệnh USER khi cần.
+
+## 5. Timeout dữ liệu
+- Nếu sau 15 giây không nhận được dữ liệu mới từ ESP32:
+  - App tự động xoá latestData (ẩn dashboard, hiển thị "Chưa có dữ liệu").
+  - Khi có dữ liệu mới, dashboard sẽ tự động hiển thị lại.
+
+## 6. Reconnect MQTT
+- Nếu mất kết nối MQTT:
+  - App tự động reconnect.
+  - Sau khi reconnect thành công, app gửi lại lệnh `USER:<userId>` lên topic control.
+  - App tiếp tục subscribe vào topic sensor/<userId>.
+
+## 7. Đăng xuất hoặc logout
+- Khi người dùng logout:
+  - App ngắt kết nối MQTT, huỷ các stream, xoá toàn bộ dữ liệu tạm thời.
+
+## 8. Lưu trữ lịch sử
+- Tất cả dữ liệu nhận được sẽ lưu vào SQLite.
+- Người dùng có thể xem lại lịch sử theo ngày ở màn hình History.
+
+## 9. Cảnh báo
+- Nếu nhịp tim hoặc SpO2 vượt ngưỡng, app sẽ cảnh báo (vibration, sound, notification tuỳ cài đặt).
+
+## 10. Tổng kết các topic sử dụng
+- Publish control: `esp32/user/control` (gửi lệnh USER, STOP, REQUEST_DATA)
+- Subscribe data: `sensor/<userId>` (nhận dữ liệu cảm biến)
+- Publish status: `esp32/user/status` (gửi trạng thái kết nối)
+
+---
+
+# Lưu ý
+- App luôn đảm bảo không hiển thị dữ liệu cũ khi ESP32 ngừng gửi.
+- Mọi logic realtime, reconnect, timeout, STOP đều đã tự động hoá hoàn toàn.
+- Có thể thay đổi thời gian timeout bằng cách sửa biến dataTimeoutSeconds trong HealthProvider. 
+
+# 11. Màn hình đăng nhập (Login)
+- Người dùng đăng nhập bằng Google (Firebase Auth).
+- Sau khi đăng nhập thành công, lấy userId và chuyển sang dashboard.
+- Nếu đăng xuất, app ngắt MQTT, xoá dữ liệu tạm thời, quay lại màn hình đăng nhập.
+
+# 12. Màn hình Dashboard
+- Hiển thị các chỉ số realtime: Nhịp tim, SpO2, Nhiệt độ, v.v.
+- Vẽ biểu đồ lịch sử nhịp tim (dựa trên dataList).
+- Hiển thị trạng thái thiết bị (Online/Offline).
+- Có các nút điều khiển: REQUEST_DATA, STOP, Lịch sử.
+- Nếu latestData == null, chỉ hiển thị "Chưa có dữ liệu".
+
+# 13. Màn hình Lịch sử (History)
+- Cho phép chọn ngày để xem lại dữ liệu đã lưu trong SQLite.
+- Hiển thị danh sách các bản ghi HealthData theo ngày.
+- Mỗi bản ghi hiển thị: Nhịp tim, SpO2, Nhiệt độ, thời gian.
+
+# 14. Màn hình Cài đặt (Settings)
+- Cho phép người dùng tuỳ chỉnh:
+  - Ngưỡng cảnh báo nhịp tim thấp/cao.
+  - Ngưỡng cảnh báo SpO2 thấp.
+  - Bật/tắt rung, âm thanh, thông báo khi cảnh báo.
+  - Bật/tắt chế độ tiết kiệm pin.
+- Các thay đổi sẽ cập nhật trực tiếp vào Provider và áp dụng realtime.
+
+# 15. Cảnh báo (Alert)
+- Khi nhận dữ liệu vượt ngưỡng (nhịp tim quá cao/thấp, SpO2 thấp):
+  - App sẽ rung, phát âm thanh, và/hoặc gửi notification tuỳ theo cài đặt.
+  - Hiển thị dialog cảnh báo trên màn hình.
+- Lịch sử cảnh báo được lưu vào SQLite (bảng alert_log).
+
+# 16. Lưu trữ dữ liệu (SQLite)
+- Tất cả dữ liệu cảm biến nhận được đều lưu vào bảng health_data.
+- Lịch sử cảnh báo lưu vào bảng alert_log.
+- Khi xem lịch sử, app truy vấn dữ liệu theo ngày.
+
+# 17. Quản lý trạng thái kết nối
+- App luôn hiển thị trạng thái thiết bị (Online/Offline) dựa vào kết nối MQTT và dữ liệu nhận được.
+- Nếu mất kết nối hoặc không có dữ liệu mới, chuyển sang Offline và ẩn dashboard.
+
+# 18. Tối ưu hoá hiệu năng
+- Chỉ giữ tối đa 300 bản ghi mới nhất trong dataList để tránh tốn bộ nhớ.
+- Khi nhận dữ liệu mới, tự động loại bỏ bản ghi cũ nhất nếu vượt quá giới hạn.
+
+# 19. Đa nền tảng
+- App hoạt động tốt trên cả Android và iOS.
+- Sử dụng Provider để quản lý trạng thái, đảm bảo hiệu năng và dễ bảo trì.
+
+# 20. Bảo mật
+- Kết nối MQTT sử dụng SSL/TLS (port 8883).
+- Thông tin đăng nhập, userId được bảo vệ qua Firebase Auth.
+
+# 21. Xử lý lỗi
+- Mọi lỗi kết nối, lỗi dữ liệu, lỗi MQTT đều được log ra console và hiển thị thông báo cho người dùng nếu cần.
+- App tự động reconnect khi mất kết nối MQTT.
+
+# 22. Tuỳ biến mở rộng
+- Có thể dễ dàng mở rộng thêm các chỉ số cảm biến khác (bổ sung vào HealthData, UI, Provider).
+- Có thể thêm các chức năng điều khiển khác cho ESP32 qua topic control.
+
+---
+
+# Tổng kết
+- App Flutter này là giải pháp realtime, an toàn, dễ mở rộng cho các ứng dụng IoT sức khoẻ.
+- Mọi logic đều được tự động hoá, đảm bảo trải nghiệm người dùng mượt mà, dữ liệu luôn cập nhật và an toàn. 
