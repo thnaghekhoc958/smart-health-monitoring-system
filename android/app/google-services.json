@@ -14,11 +14,27 @@
       },
       "oauth_client": [
         {
+          "client_id": "422395982824-a33e93g5ciqhth70p352lt1d0i8slkak.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.controller_sennor_heath_app",
+            "certificate_hash": "eb52b921842d859d12a8f587a0319ecf6e59fe5f"
+          }
+        },
+        {
           "client_id": "422395982824-emosti30skgfq634ag6e536f4nk73fvq.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "com.example.controller_sennor_heath_app",
             "certificate_hash": "27472edfccaf356319db3134ef7e6075b476bebe"
+          }
+        },
+        {
+          "client_id": "422395982824-l6qqi83h5vdo7goov2ftmr308ldf20cd.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.controller_sennor_heath_app",
+            "certificate_hash": "8f5e6f85ae315b0c05fae0169037c1d275d2835e"
           }
         },
         {
@@ -37,6 +53,13 @@
             {
               "client_id": "422395982824-frkf83ibaicf1p6mcrgbo7frapv81dr5.apps.googleusercontent.com",
               "client_type": 3
+            },
+            {
+              "client_id": "422395982824-qbai8clqprncne8c30l472g5vnf7j0br.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.controllerSennorHeathApp"
+              }
             }
           ]
         }

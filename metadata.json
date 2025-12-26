@@ -1,0 +1,27 @@
+{
+    "feature_names": [
+        "heart_rate",
+        "spo2",
+        "temperature",
+        "age",
+        "gender"
+    ],
+    "target_mapping": {
+        "0": "Danger",
+        "1": "NeedRest",
+        "2": "Normal"
+    },
+    "scaler_mean": [
+        95.0133,
+        92.5486,
+        37.47022,
+        44.1053
+    ],
+    "scaler_scale": [
+        26.22895200174799,
+        4.587465317580069,
+        1.1519484153381174,
+        15.29380305581316
+    ],
+    "training_timestamp": "2025-12-07T21:14:42.078928"
+}

@@ -45,5 +45,9 @@
 	<true/>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
+	<key>NSBluetoothPeripheralUsageDescription</key>
+	<string>Cần truy cập Bluetooth để kết nối với thiết bị theo dõi sức khỏe.</string>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>Cần truy cập Bluetooth để đồng bộ dữ liệu sức khỏe từ thiết bị.</string>
 </dict>
 </plist>

@@ -1,3 +1,24 @@
+   flutter clean
+   flutter pub get
+flutter run --device-id 192.168.64.115:5555 
+  flutter clean
+   flutter pub get
+  flutter clean
+   flutter pub get
+   flutter run
+
+  flutter run
+@@@@@@@@@@@@@@@@@@@
+# Bước 2: Kết nối WiFi debug
+flutter devices
+adb tcpip 5555
+
+adb connect 192.168.64.115:5555  # Thay bằng IP điện thoại 
+flutter run --device-id 192.168.64.115:5555 
+@@@@@@@@@@@@@@@@@@@@
+
+flutter emulators --launch Pixel_9_Pro_XL
+
 # LUỒNG HOẠT ĐỘNG FLUTTER APP - MQTT - ESP32
 
 ## 1. Đăng nhập và kết nối MQTT

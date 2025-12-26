@@ -1,0 +1,24 @@
+Dự án: [Tên dự án]
+
+1. Mục tiêu
+- [Mô tả ngắn gọn mục tiêu, kết quả cuối cùng cần đạt]
+
+2. Phạm vi
+- [Phần việc, chức năng, giới hạn của dự án]
+
+3. Công nghệ / Công cụ sử dụng
+- [Ngôn ngữ lập trình, framework, thư viện, nền tảng, phần mềm, v.v.]
+
+4. Quy trình làm việc
+- [Cách bạn tổ chức, phân công, pipeline, quy tắc commit, review, triển khai]
+
+5. Tiến độ
+- Đã làm: [Liệt kê các phần đã hoàn thành]
+- Đang làm: [Liệt kê các phần đang thực hiện]
+- Sẽ làm: [Kế hoạch tiếp theo]
+
+6. Vấn đề hoặc điểm nghẽn
+- [Nêu rõ lỗi, khó khăn, phụ thuộc, rủi ro]
+
+7. Mục đích khi gửi prompt này
+- [Bạn muốn tôi làm gì: phân tích, tối ưu, viết code, kiểm tra logic, tạo tài liệu, v.v.]
